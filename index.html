@@ -1,0 +1,1503 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoCraft | Design & Buy Your Dream Car</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #0f1a2c;
+            --secondary: #e63946;
+            --accent: #457b9d;
+            --light: #f1faee;
+            --dark: #1d3557;
+            --success: #2a9d8f;
+            --gold: #ffd166;
+        }
+
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5 {
+            font-family: 'Exo 2', sans-serif;
+            font-weight: 700;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 32px;
+            background-color: var(--secondary);
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            box-shadow: 0 4px 15px rgba(230, 57, 70, 0.3);
+        }
+
+        .btn:hover {
+            background-color: #c1121f;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(230, 57, 70, 0.4);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid white;
+            color: white;
+        }
+
+        .btn-outline:hover {
+            background-color: white;
+            color: var(--primary);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title h2:after {
+            content: '';
+            position: absolute;
+            width: 70%;
+            height: 4px;
+            background: var(--secondary);
+            bottom: -10px;
+            left: 15%;
+            border-radius: 2px;
+        }
+
+        .section-title p {
+            color: #555;
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 20px auto 0;
+            line-height: 1.6;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 20px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.2);
+            transition: all 0.4s ease;
+        }
+
+        header.scrolled {
+            padding: 15px 0;
+            background-color: rgba(15, 26, 44, 0.98);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            font-size: 32px;
+            color: var(--secondary);
+            margin-right: 12px;
+            transition: transform 0.5s ease;
+        }
+
+        .logo-text {
+            font-size: 26px;
+            font-weight: 700;
+            color: white;
+            letter-spacing: 1px;
+        }
+
+        .logo-text span {
+            color: var(--accent);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 30px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 8px 0;
+            position: relative;
+            font-size: 17px;
+        }
+
+        nav ul li a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            background: var(--secondary);
+            bottom: 0;
+            left: 0;
+            transition: width 0.3s ease;
+        }
+
+        nav ul li a:hover:after {
+            width: 100%;
+        }
+
+        nav ul li a:hover {
+            color: var(--accent);
+        }
+
+        /* Hero Section with Video Background */
+        .hero {
+            height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            color: white;
+        }
+
+        .hero-video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -1;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(15, 26, 44, 0.85) 0%, rgba(29, 53, 87, 0.75) 100%);
+            z-index: -1;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            padding-top: 80px;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero h1 {
+            font-size: 4.2rem;
+            line-height: 1.1;
+            margin-bottom: 25px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero h1 span {
+            color: var(--gold);
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            max-width: 600px;
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        /* About Company Section */
+        .about {
+            background-color: white;
+        }
+
+        .about-container {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+        }
+
+        .about-content {
+            flex: 1;
+        }
+
+        .about-image {
+            flex: 1;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+
+        .about-content h3 {
+            font-size: 2.2rem;
+            color: var(--primary);
+            margin-bottom: 25px;
+        }
+
+        .about-content p {
+            margin-bottom: 20px;
+            line-height: 1.8;
+            color: #444;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 20px;
+            background-color: var(--light);
+            border-radius: 8px;
+            transition: transform 0.3s ease;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-10px);
+            background-color: var(--accent);
+            color: white;
+        }
+
+        .stat-item:hover .stat-value {
+            color: var(--gold);
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--secondary);
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        /* Car Showcase Slider */
+        .showcase {
+            background: linear-gradient(to bottom, #f8f9fa, #e9ecef);
+        }
+
+        .car-slider {
+            position: relative;
+            max-width: 1000px;
+            margin: 0 auto;
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .slides {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+
+        .slide {
+            min-width: 100%;
+            position: relative;
+        }
+
+        .slide img {
+            width: 100%;
+            display: block;
+        }
+
+        .slide-content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 30px;
+            background: linear-gradient(to top, rgba(15, 26, 44, 0.9), transparent);
+            color: white;
+        }
+
+        .slide-content h3 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+
+        .slide-content p {
+            max-width: 600px;
+            margin-bottom: 20px;
+        }
+
+        .slider-nav {
+            position: absolute;
+            top: 50%;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            transform: translateY(-50%);
+            padding: 0 20px;
+        }
+
+        .slider-btn {
+            width: 50px;
+            height: 50px;
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+        }
+
+        .slider-btn:hover {
+            background-color: var(--secondary);
+            transform: scale(1.1);
+        }
+
+        .slider-dots {
+            display: flex;
+            justify-content: center;
+            padding: 20px 0;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            background-color: #ccc;
+            border-radius: 50%;
+            margin: 0 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .dot.active {
+            background-color: var(--secondary);
+            transform: scale(1.2);
+        }
+
+        /* Customization Section */
+        .customization {
+            background-color: var(--primary);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .customization:before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            right: -100px;
+            width: 300px;
+            height: 300px;
+            background: var(--secondary);
+            border-radius: 50%;
+            opacity: 0.1;
+        }
+
+        .customization:after {
+            content: '';
+            position: absolute;
+            bottom: -150px;
+            left: -100px;
+            width: 400px;
+            height: 400px;
+            background: var(--accent);
+            border-radius: 50%;
+            opacity: 0.1;
+        }
+
+        .section-title.light h2 {
+            color: white;
+        }
+
+        .section-title.light h2:after {
+            background: var(--gold);
+        }
+
+        .section-title.light p {
+            color: #ddd;
+        }
+
+        .customization-container {
+            display: flex;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .custom-car {
+            flex: 1;
+            text-align: center;
+            position: relative;
+        }
+
+        .custom-car img {
+            max-width: 100%;
+            filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.3));
+            transition: transform 0.5s ease;
+        }
+
+        .custom-car img:hover {
+            transform: scale(1.03);
+        }
+
+        .custom-options {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .option-group {
+            margin-bottom: 30px;
+        }
+
+        .option-group h4 {
+            margin-bottom: 15px;
+            color: var(--gold);
+            font-size: 1.3rem;
+        }
+
+        .color-options {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .color-option {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .color-option:hover, .color-option.active {
+            transform: scale(1.15);
+            border-color: white;
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+        }
+
+        .wheel-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .wheel-option {
+            width: 70px;
+            height: 70px;
+            background: #333;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .wheel-option:hover, .wheel-option.active {
+            transform: scale(1.1);
+            border-color: var(--gold);
+            background: #444;
+        }
+
+        .wheel-option i {
+            color: #ddd;
+            font-size: 24px;
+        }
+
+        /* Features Section */
+        .features {
+            background-color: white;
+        }
+
+        .features-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 40px 30px;
+            text-align: center;
+            transition: all 0.4s ease;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+            border-color: var(--accent);
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--accent), var(--dark));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            color: white;
+            font-size: 32px;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+
+        .feature-card p {
+            color: #555;
+            line-height: 1.7;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(to bottom, #0a1425, #0f1a2c);
+            color: white;
+            padding: 80px 0 30px;
+            position: relative;
+        }
+
+        .footer-top {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.4rem;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-column h3:after {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 3px;
+            background: var(--secondary);
+            bottom: 0;
+            left: 0;
+        }
+
+        .footer-column p {
+            color: #aaa;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-column ul li a {
+            color: #aaa;
+            text-decoration: none;
+            transition: color 0.3s;
+            display: block;
+        }
+
+        .footer-column ul li a:hover {
+            color: var(--accent);
+            transform: translateX(5px);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 42px;
+            height: 42px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            transition: all 0.3s ease;
+            font-size: 18px;
+        }
+
+        .social-links a:hover {
+            background-color: var(--secondary);
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #777;
+            font-size: 0.95rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 3.2rem;
+            }
+            
+            .about-container, .customization-container {
+                flex-direction: column;
+            }
+            
+            .hero-buttons {
+                flex-wrap: wrap;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .hero p {
+                font-size: 1.2rem;
+            }
+            
+            .header-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 5px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header id="header">
+        <div class="container header-container">
+            <a href="#" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-car"></i>
+                </div>
+                <div class="logo-text">Auto<span>Craft</span></div>
+            </a>
+            <nav>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#showcase">Showcase</a></li>
+                    <li><a href="#custom">Customize</a></li>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#footer">Contact</a></li>
+                </ul>
+            </nav>
+            <a href="#custom" class="btn">Design Yours</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <video autoplay muted loop class="hero-video">
+            <source src="https://assets.mixkit.co/videos/preview/mixkit-sports-car-driving-in-a-city-34557-large.mp4" type="video/mp4">
+        </video>
+        <div class="hero-overlay"></div>
+        <div class="container">
+            <div class="hero-content">
+                <h1>Craft Your <span>Dream Car</span> Experience</h1>
+                <p>Design, customize, and purchase your perfect vehicle. With over 15,000 combinations, create a car that's uniquely yours.</p>
+                <div class="hero-buttons">
+                    <a href="#custom" class="btn pulse">Start Designing</a>
+                    <a href="#showcase" class="btn btn-outline">Explore Models</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>About AutoCraft</h2>
+                <p>We're revolutionizing the car buying experience with cutting-edge technology and unlimited customization</p>
+            </div>
+            <div class="about-container">
+                <div class="about-content">
+                    <h3>Where Innovation Meets Personalization</h3>
+                    <p>Founded in 2010, AutoCraft has transformed from a small design studio to an industry leader in custom vehicle manufacturing. Our mission is to empower customers to create their perfect driving experience.</p>
+                    <p>With state-of-the-art manufacturing facilities in Detroit and Munich, we combine German engineering precision with American innovation to deliver vehicles of exceptional quality.</p>
+                    <p>Our proprietary Design Studio technology allows you to visualize every aspect of your vehicle in real-time, from paint colors to interior stitching patterns.</p>
+                    
+                    <div class="stats">
+                        <div class="stat-item">
+                            <div class="stat-value">12+</div>
+                            <div class="stat-label">Years Experience</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">75K+</div>
+                            <div class="stat-label">Cars Designed</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">98%</div>
+                            <div class="stat-label">Customer Satisfaction</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="AutoCraft Facility">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Car Showcase Slider -->
+    <section id="showcase" class="showcase">
+        <div class="container">
+            <div class="section-title">
+                <h2>Featured Models</h2>
+                <p>Explore our premium lineup of customizable vehicles</p>
+            </div>
+            
+            <div class="car-slider">
+                <div class="slides">
+                    <div class="slide">
+                        <img src="https://images.unsplash.com/photo-1549399542-7e845fec9ff2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Sports Model">
+                        <div class="slide-content">
+                            <h3>GT Performance</h3>
+                            <p>0-60 in 3.2s • 650HP • Carbon Fiber Body</p>
+                            <a href="#" class="btn">Customize This Model</a>
+                        </div>
+                    </div>
+                    <div class="slide">
+                        <img src="https://images.unsplash.com/photo-1553440569-bcc63803a83d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2025&q=80" alt="SUV Model">
+                        <div class="slide-content">
+                            <h3>Venture X SUV</h3>
+                            <p>All-Terrain Capability • 7-Seater • Hybrid Engine</p>
+                            <a href="#" class="btn">Customize This Model</a>
+                        </div>
+                    </div>
+                    <div class="slide">
+                        <img src="https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Luxury Sedan">
+                        <div class="slide-content">
+                            <h3>Elegance Sedan</h3>
+                            <p>Handcrafted Interior • Executive Package • AI Driving Assistant</p>
+                            <a href="#" class="btn">Customize This Model</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="slider-nav">
+                    <div class="slider-btn prev"><i class="fas fa-chevron-left"></i></div>
+                    <div class="slider-btn next"><i class="fas fa-chevron-right"></i></div>
+                </div>
+                
+                <div class="slider-dots">
+                    <div class="dot active"></div>
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Customization Section -->
+    <section id="custom" class="customization">
+        <div class="container">
+            <div class="section-title light">
+                <h2>Design Your Dream Car</h2>
+                <p>Customize every detail to match your style and preferences</p>
+            </div>
+            
+            <div class="customization-container">
+                <div class="custom-car">
+                    <img src="https://images.unsplash.com/photo-1542362567-b07e54358753?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Custom Car" id="custom-car">
+                </div>
+                
+                <div class="custom-options">
+                    <div class="option-group">
+                        <h4>Exterior Color</h4>
+                        <div class="color-options">
+                            <div class="color-option active" style="background-color: #e63946;" data-color="red"></div>
+                            <div class="color-option" style="background-color: #1d3557;" data-color="navy"></div>
+                            <div class="color-option" style="background-color: #2a9d8f;" data-color="teal"></div>
+                            <div class="color-option" style="background-color: #f1faee;" data-color="white"></div>
+                            <div class="color-option" style="background-color: #ffd166;" data-color="gold"></div>
+                            <div class="color-option" style="background-color: #000000;" data-color="black"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="option-group">
+                        <h4>Wheel Design</h4>
+                        <div class="wheel-options">
+                            <div class="wheel-option active"><i class="fas fa-cog"></i></div>
+                            <div class="wheel-option"><i class="fas fa-compass"></i></div>
+                            <div class="wheel-option"><i class="fas fa-circle-notch"></i></div>
+                            <div class="wheel-option"><i class="fas fa-sun"></i></div>
+                        </div>
+                    </div>
+                    
+                    <div class="option-group">
+                        <h4>Interior Package</h4>
+                        <select class="interior-select">
+                            <option value="standard">Standard Leather ($0)</option>
+                            <option value="premium">Premium Nappa (+$1,200)</option>
+                            <option value="luxury">Luxury Suede (+$2,500)</option>
+                            <option value="executive">Executive Package (+$4,800)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="option-group">
+                        <h4>Performance Options</h4>
+                        <div>
+                            <label><input type="checkbox" checked> Sport Suspension (+$1,800)</label><br>
+                            <label><input type="checkbox"> Carbon Ceramic Brakes (+$6,500)</label><br>
+                            <label><input type="checkbox"> Performance Exhaust (+$2,300)</label>
+                        </div>
+                    </div>
+                    
+                    <div class="pricing">
+                        <div>
+                            <h4>Your Custom Design</h4>
+                            <p>Model: GT Performance Edition</p>
+                        </div>
+                        <div class="price-tag">$68,500</div>
+                    </div>
+                    
+                    <button class="btn" style="width: 100%; margin-top: 20px; background: var(--gold); color: var(--primary);">
+                        <i class="fas fa-shopping-cart"></i> Add to Cart & Checkout
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>Why Choose AutoCraft?</h2>
+                <p>Experience the future of car buying with our innovative features</p>
+            </div>
+            
+            <div class="features-container">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-vr-cardboard"></i>
+                    </div>
+                    <h3>Virtual Showroom</h3>
+                    <p>Explore and customize your car in our immersive VR environment before purchase.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <h3>Factory Direct</h3>
+                    <p>Your car is built to order in our state-of-the-art facility with no dealership markup.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3>Rapid Delivery</h3>
+                    <p>Receive your custom vehicle in as little as 3 weeks with our streamlined process.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-sync-alt"></i>
+                    </div>
+                    <h3>Lifetime Updates</h3>
+                    <p>Receive complimentary software and technology upgrades throughout ownership.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3>Sustainable Manufacturing</h3>
+                    <p>Our factories use 100% renewable energy and sustainable materials.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Extended Warranty</h3>
+                    <p>All vehicles come with a comprehensive 7-year, 100,000-mile warranty.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="footer">
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-column">
+                    <h3>About AutoCraft</h3>
+                    <p>We're transforming the automotive industry by putting design control in your hands. Create a vehicle that's uniquely yours, built to your exact specifications.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#showcase">Vehicle Models</a></li>
+                        <li><a href="#custom">Design Studio</a></li>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#">Testimonials</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Customer Support</h3>
+                    <ul>
+                        <li><a href="#">FAQs</a></li>
+                        <li><a href="#">Financing Options</a></li>
+                        <li><a href="#">Delivery Process</a></li>
+                        <li><a href="#">Maintenance Services</a></li>
+                        <li><a href="#">Trade-In Program</a></li>
+                        <li><a href="#">Contact Support</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Innovation Drive, Detroit, MI</li>
+                        <li><i class="fas fa-phone"></i> (800) 555-1234</li>
+                        <li><i class="fas fa-envelope"></i> info@autocraft.com</li>
+                        <li><i class="fas fa-clock"></i> Mon-Fri: 9AM - 8PM EST</li>
+                        <li><i class="fas fa-calendar-alt"></i> Sat: 10AM - 6PM EST</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 AutoCraft. All rights reserved. | Designed with <i class="fas fa-heart" style="color: var(--secondary);"></i> for car enthusiasts</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Header scroll effect
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('header');
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Car slider functionality
+        let slideIndex = 0;
+        const slides = document.querySelector('.slides');
+        const dots = document.querySelectorAll('.dot');
+        const slideCount = document.querySelectorAll('.slide').length;
+        
+        function showSlide(index) {
+            if (index < 0) {
+                slideIndex = slideCount - 1;
+            } else if (index >= slideCount) {
+                slideIndex = 0;
+            }
+            
+            slides.style.transform = `translateX(-${slideIndex * 100}%)`;
+            
+            // Update dots
+            dots.forEach((dot, i) => {
+                dot.classList.toggle('active', i === slideIndex);
+            });
+        }
+        
+        document.querySelector('.next').addEventListener('click', () => {
+            slideIndex++;
+            showSlide(slideIndex);
+        });
+        
+        document.querySelector('.prev').addEventListener('click', () => {
+            slideIndex--;
+            showSlide(slideIndex);
+        });
+        
+        // Auto slide
+        setInterval(() => {
+            slideIndex++;
+            showSlide(slideIndex);
+        }, 5000);
+        
+        // Dot navigation
+        dots.forEach((dot, i) => {
+            dot.addEventListener('click', () => {
+                slideIndex = i;
+                showSlide(slideIndex);
+            });
+        });
+        
+        // Car color customization
+        const colorOptions = document.querySelectorAll('.color-option');
+        const carImage = document.getElementById('custom-car');
+        
+        colorOptions.forEach(option => {
+            option.addEventListener('click', function() {
+                // Remove active class from all options
+                colorOptions.forEach(opt => opt.classList.remove('active'));
+                
+                // Add active class to clicked option
+                this.classList.add('active');
+                
+                // Change car image hue
+                const color = this.getAttribute('data-color');
+                const hueRotations = {
+                    'red': 0,
+                    'navy': 200,
+                    'teal': 160,
+                    'white': 0,
+                    'gold': 40,
+                    'black': 0
+                };
+                
+                carImage.style.filter = `hue-rotate(${hueRotations[color]}deg) saturate(1.2)`;
+            });
+        });
+        
+        // Wheel customization
+        const wheelOptions = document.querySelectorAll('.wheel-option');
+        
+        wheelOptions.forEach(option => {
+            option.addEventListener('click', function() {
+                // Remove active class from all options
+                wheelOptions.forEach(opt => opt.classList.remove('active'));
+                
+                // Add active class to clicked option
+                this.classList.add('active');
+            });
+        });
+        
+        // Add to cart animation
+        const addToCartBtn = document.querySelector('.custom-options .btn');
+        addToCartBtn.addEventListener('click', function() {
+            const originalText = this.innerHTML;
+            this.innerHTML = '<i class="fas fa-check"></i> Added to Cart!';
+            this.style.backgroundColor = 'var(--success)';
+            
+            setTimeout(() => {
+                this.innerHTML = originalText;
+                this.style.backgroundColor = '';
+            }, 3000);
+        });
+        
+        // Initialize animations on scroll
+        const observerOptions = {
+            threshold: 0.1
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate');
+                }
+            });
+        }, observerOptions);
+        
+        document.querySelectorAll('.feature-card, .stat-item, .about-image').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+backend code 
+
+// File: server.js
+require('dotenv').config();
+const express = require('express');
+const mongoose = require('mongoose');
+const bcrypt = require('bcryptjs');
+const jwt = require('jsonwebtoken');
+const cors = require('cors');
+const multer = require('multer');
+const path = require('path');
+
+const app = express();
+const PORT = process.env.PORT || 5000;
+
+// Middleware
+app.use(cors());
+app.use(express.json());
+app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
+
+// Connect to MongoDB
+mongoose.connect(process.env.MONGODB_URI, {
+  useNewUrlParser: true,
+  useUnifiedTopology: true,
+})
+.then(() => console.log('MongoDB connected'))
+.catch(err => console.error('MongoDB connection error:', err));
+
+// Database Models
+const User = require('./models/User');
+const CarDesign = require('./models/CarDesign');
+const Order = require('./models/Order');
+const CarModel = require('./models/CarModel');
+
+// Authentication Middleware
+const authMiddleware = (req, res, next) => {
+  const token = req.header('Authorization')?.replace('Bearer ', '');
+  if (!token) return res.status(401).json({ message: 'No token, authorization denied' });
+
+  try {
+    const decoded = jwt.verify(token, process.env.JWT_SECRET);
+    req.user = decoded.user;
+    next();
+  } catch (err) {
+    res.status(401).json({ message: 'Token is not valid' });
+  }
+};
+
+// File Upload Configuration
+const storage = multer.diskStorage({
+  destination: (req, file, cb) => {
+    cb(null, 'uploads/');
+  },
+  filename: (req, file, cb) => {
+    cb(null, `${Date.now()}-${file.originalname}`);
+  }
+});
+
+const upload = multer({ 
+  storage,
+  limits: { fileSize: 10 * 1024 * 1024 }, // 10MB limit
+  fileFilter: (req, file, cb) => {
+    if (file.mimetype.startsWith('image/')) {
+      cb(null, true);
+    } else {
+      cb(new Error('Only image files are allowed!'), false);
+    }
+  }
+});
+
+// Routes
+
+// User Registration
+app.post('/api/register', async (req, res) => {
+  const { name, email, password } = req.body;
+
+  try {
+    let user = await User.findOne({ email });
+    if (user) {
+      return res.status(400).json({ message: 'User already exists' });
+    }
+
+    user = new User({ name, email, password });
+    const salt = await bcrypt.genSalt(10);
+    user.password = await bcrypt.hash(password, salt);
+    await user.save();
+
+    const payload = { user: { id: user.id } };
+    const token = jwt.sign(payload, process.env.JWT_SECRET, { expiresIn: '7d' });
+
+    res.status(201).json({ token, user: { id: user.id, name: user.name, email: user.email } });
+  } catch (err) {
+    console.error(err.message);
+    res.status(500).send('Server error');
+  }
+});
+
+// User Login
+app.post('/api/login', async (req, res) => {
+  const { email, password } = req.body;
+
+  try {
+    const user = await User.findOne({ email });
+    if (!user) {
+      return res.status(400).json({ message: 'Invalid credentials' });
+    }
+
+    const isMatch = await bcrypt.compare(password, user.password);
+    if (!isMatch) {
+      return res.status(400).json({ message: 'Invalid credentials' });
+    }
+
+    const payload = { user: { id: user.id } };
+    const token = jwt.sign(payload, process.env.JWT_SECRET, { expiresIn: '7d' });
+
+    res.json({ token, user: { id: user.id, name: user.name, email: user.email } });
+  } catch (err) {
+    console.error(err.message);
+    res.status(500).send('Server error');
+  }
+});
+
+// Get current user
+app.get('/api/user', authMiddleware, async (req, res) => {
+  try {
+    const user = await User.findById(req.user.id).select('-password');
+    res.json(user);
+  } catch (err) {
+    console.error(err.message);
+    res.status(500).send('Server error');
+  }
+});
+
+// Save a car design
+app.post('/api/designs', authMiddleware, async (req, res) => {
+  const { model, color, wheels, interior, features, price } = req.body;
+
+  try {
+    const design = new CarDesign({
+      user: req.user.id,
+      model,
+      color,
+      wheels,
+      interior,
+      features,
+      price
+    });
+
+    await design.save();
+    res.status(201).json(design);
+  } catch (err) {
+    console.error(err.message);
+    res.status(500).send('Server error');
+  }
+});
+
+// Get user's saved designs
+app.get('/api/designs', authMiddleware, async (req, res) => {
+  try {
+    const designs = await CarDesign.find({ user: req.user.id }).sort({ createdAt: -1 });
+    res.json(designs);
+  } catch (err) {
+    console.error(err.message);
+    res.status(500).send('Server error');
+  }
+});
+
+// Get a specific design
+app.get('/api/designs/:id', authMiddleware, async (req, res) => {
+  try {
+    const design = await CarDesign.findOne({
+      _id: req.params.id,
+      user: req.user.id
+    });
+
+    if (!design) {
+      return res.status(404).json({ message: 'Design not found' });
+    }
+
+    res.json(design);
+  } catch (err) {
+    console.error(err.message);
+    res.status(500).send('Server error');
+  }
+});
+
+// Create an order
+app.post('/api/orders', authMiddleware, async (req, res) => {
+  const { designId, shippingAddress, paymentMethod } = req.body;
+
+  try {
+    const design = await CarDesign.findById(designId);
+    if (!design || design.user.toString() !== req.user.id) {
+      return res.status(404).json({ message: 'Design not found' });
+    }
+
+    const order = new Order({
+      user: req.user.id,
+      design: designId,
+      shippingAddress,
+      paymentMethod,
+      totalPrice: design.price
+    });
+
+    await order.save();
+    res.status(201).json(order);
+  } catch (err) {
+    console.error(err.message);
+    res.status(500).send('Server error');
+  }
+});
+
+// Get user's orders
+app.get('/api/orders', authMiddleware, async (req, res) => {
+  try {
+    const orders = await Order.find({ user: req.user.id })
+      .populate('design')
+      .sort({ createdAt: -1 });
+      
+    res.json(orders);
+  } catch (err) {
+    console.error(err.message);
+    res.status(500).send('Server error');
+  }
+});
+
+// Get car models (public endpoint)
+app.get('/api/models', async (req, res) => {
+  try {
+    const models = await CarModel.find();
+    res.json(models);
+  } catch (err) {
+    console.error(err.message);
+    res.status(500).send('Server error');
+  }
+});
+
+// Admin route to add new car model
+app.post('/api/models', authMiddleware, upload.single('image'), async (req, res) => {
+  try {
+    // Check if user is admin
+    const user = await User.findById(req.user.id);
+    if (!user || !user.isAdmin) {
+      return res.status(403).json({ message: 'Not authorized' });
+    }
+
+    const { name, basePrice, description, features } = req.body;
+    
+    const newModel = new CarModel({
+      name,
+      basePrice,
+      description,
+      features: JSON.parse(features),
+      image: req.file ? `/uploads/${req.file.filename}` : null
+    });
+
+    await newModel.save();
+    res.status(201).json(newModel);
+  } catch (err) {
+    console.error(err.message);
+    res.status(500).send('Server error');
+  }
+});
+
+// Start server
+app.listen(PORT, () => {
+  console.log(`Server running on port ${PORT}`);
+});
